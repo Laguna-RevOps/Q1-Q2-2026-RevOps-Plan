@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Q1-Q2 2026 Revenue Operations Plan</title>
+    <title>Plan de Operaciones de Ingresos Q1-Q2 2026</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Suse:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Suse', sans-serif;
             background: #FFFFFF;
@@ -23,42 +23,43 @@
             min-height: 100vh;
             padding: 0;
         }
-        
+
         .dashboard {
             width: 100%;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
-        
+
         .header {
             background: #FFFFFF;
             padding: 50px 60px;
             border-bottom: 3px solid #FF0800;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         }
-        
+
         .header h1 {
             font-size: 2.8rem;
             font-weight: 800;
             letter-spacing: 0.02em;
-            color: #FF0800;
+            color: #000000;
             margin-bottom: 10px;
         }
-        
+
         .header p {
             font-size: 1.1rem;
             color: #666666;
         }
-        
+
         .tabs-container {
             display: flex;
             background: #FFFFFF;
             border-bottom: 1px solid #E5E5E5;
             padding: 0 60px;
             gap: 0;
+            overflow-x: auto;
         }
-        
+
         .tab-button {
             padding: 20px 30px;
             background: transparent;
@@ -71,39 +72,40 @@
             transition: all 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 0.01em;
+            white-space: nowrap;
         }
-        
+
         .tab-button:hover {
             color: #FF0800;
             background: transparent;
         }
-        
+
         .tab-button.active {
             color: #FF0800;
             border-bottom: 3px solid #FF0800;
         }
-        
+
         .content {
             flex: 1;
             padding: 60px;
             overflow-y: auto;
             max-width: 100%;
         }
-        
+
         .tab-content {
             display: none;
             animation: fadeIn 0.3s ease;
         }
-        
+
         .tab-content.active {
             display: block;
         }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
-        
+
         .section {
             margin-bottom: 50px;
             background: #FFFFFF;
@@ -112,21 +114,22 @@
             padding: 40px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
-        
+
         .section-title {
             font-size: 1.8rem;
             font-weight: 700;
-            color: #FF0800;
+            color: #000000;
             margin-bottom: 25px;
             display: flex;
             align-items: center;
             gap: 15px;
         }
-        
+
         .section-title i {
             font-size: 2rem;
+            color: #FF0800;
         }
-        
+
         .subsection {
             margin-bottom: 25px;
             padding: 20px;
@@ -134,27 +137,27 @@
             border-left: 4px solid #FF0800;
             border-radius: 6px;
         }
-        
+
         .subsection-title {
             font-size: 1.3rem;
-            font-weight: 600;
+            font-weight: 700;
             color: #FF0800;
             margin-bottom: 15px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        
+
         .subsection-title i {
             font-size: 1.5rem;
         }
-        
+
         ul {
             list-style: none;
             margin: 0;
             padding: 0;
         }
-        
+
         li {
             margin-bottom: 12px;
             padding-left: 25px;
@@ -163,7 +166,7 @@
             font-size: 0.95rem;
             color: #333333;
         }
-        
+
         li:before {
             content: "▸";
             position: absolute;
@@ -172,19 +175,19 @@
             font-weight: bold;
             font-size: 1.2rem;
         }
-        
+
         .highlight {
             color: #FF0800;
-            font-weight: 600;
+            font-weight: 700;
         }
-        
+
         .box-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
             margin-top: 20px;
         }
-        
+
         .box {
             background: #FAFAFA;
             border: 1px solid #E5E5E5;
@@ -192,33 +195,33 @@
             border-radius: 8px;
             transition: all 0.3s ease;
         }
-        
+
         .box:hover {
             border-color: #FF0800;
             box-shadow: 0 4px 12px rgba(255, 8, 0, 0.1);
             transform: translateY(-2px);
         }
-        
+
         .box-title {
             font-size: 1.1rem;
-            font-weight: 600;
+            font-weight: 700;
             color: #FF0800;
             margin-bottom: 10px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        
+
         .box-title i {
             font-size: 1.3rem;
         }
-        
+
         .box-content {
             font-size: 0.9rem;
             color: #666666;
             line-height: 1.5;
         }
-        
+
         .metric-card {
             background: #FAFAFA;
             border: 1px solid #FF0800;
@@ -226,625 +229,910 @@
             border-radius: 8px;
             margin-bottom: 15px;
         }
-        
+
         .metric-label {
             font-size: 0.9rem;
             color: #FF0800;
             margin-bottom: 8px;
-            font-weight: 600;
+            font-weight: 700;
         }
-        
+
         .metric-value {
             font-size: 1.8rem;
             font-weight: 700;
             color: #FF0800;
         }
-        
+
         .intro-text {
             font-size: 1.05rem;
             line-height: 1.8;
             color: #333333;
             margin-bottom: 25px;
         }
-        
-        .coming-soon {
-            text-align: center;
-            padding: 60px 40px;
-            color: #999999;
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
         }
-        
-        .coming-soon i {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            display: block;
-            color: #FF0800;
+
+        table td, table th {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #E5E5E5;
+            font-size: 0.95rem;
         }
-        
-        .coming-soon h2 {
-            font-size: 1.8rem;
-            color: #FF0800;
-            margin-bottom: 15px;
+
+        table th {
+            background: #FAFAFA;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        table tr:hover {
+            background: #F5F5F5;
+        }
+
+        .cost-summary-table {
+            margin: 30px 0;
+        }
+
+        .cost-summary-table th {
+            background: #FF0800;
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .cost-summary-table tr:hover {
+            background: #FFF0EE;
         }
     </style>
 </head>
 <body>
     <div class="dashboard">
-        
+
         <!-- Header -->
         <div class="header">
-            <h1><i class="fas fa-rocket"></i> Q1-Q2 2026 REVENUE OPERATIONS PLAN</h1>
-            <p>Build a Consistent System for New Client Revenue Growth</p>
+            <h1><i class="fas fa-rocket"></i> PLAN DE OPERACIONES DE INGRESOS Q1-Q2 2026</h1>
+            <p>Construir un Sistema Consistente para el Crecimiento de Nuevos Clientes</p>
         </div>
-        
+
         <!-- Tabs -->
         <div class="tabs-container">
             <button class="tab-button active" onclick="switchTab(0)">
-                <i class="fas fa-briefcase"></i> Business Case
+                <i class="fas fa-briefcase"></i> Caso de Negocio
             </button>
             <button class="tab-button" onclick="switchTab(1)">
-                <i class="fas fa-chart-line"></i> Q1 Plan
+                <i class="fas fa-chart-line"></i> Plan Q1
             </button>
             <button class="tab-button" onclick="switchTab(2)">
-                <i class="fas fa-calendar"></i> Q2 Readiness
+                <i class="fas fa-calendar"></i> Preparación Q2
             </button>
             <button class="tab-button" onclick="switchTab(3)">
-                <i class="fas fa-target"></i> Summary
+                <i class="fas fa-dollar-sign"></i> Costos Nuevos
+            </button>
+            <button class="tab-button" onclick="switchTab(4)">
+                <i class="fas fa-target"></i> Resumen
             </button>
         </div>
-        
+
         <!-- Content -->
         <div class="content">
-            
+
             <!-- Tab 1: Business Case -->
             <div class="tab-content active" id="tab-0">
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-briefcase"></i> BUSINESS CASE: THE CORE PURPOSE
+                        <i class="fas fa-briefcase"></i> CASO DE NEGOCIO: EL PROPÓSITO CENTRAL
                     </div>
                     <p class="intro-text">
-                        We need to build a <span class="highlight">consistent, effective system for generating new clients and growing revenue each month</span>. This system has two critical components:
+                        Este plan describe una <span class="highlight">progresión clara de 6 meses</span> para construir, optimizar y transicionar un sistema de ingresos que eventualmente opera independientemente. Se necesita un <span class="highlight">sistema consistente y efectivo para generar nuevos clientes y crecer los ingresos cada mes</span>. Este sistema tiene dos componentes críticos que se ejecutan simultáneamente durante Q1 y Q2:
                     </p>
                     <div class="box-grid">
                         <div class="box">
                             <div class="box-title">
-                                <i class="fas fa-bullseye"></i> Prospecting: Generate Qualified Leads
+                                <i class="fas fa-bullseye"></i> Prospecting: Generar Leads Calificados
                             </div>
                             <div class="box-content">
-                                Build consistent channels to reach and engage target agencies with personalized outreach at scale
+                                Construir canales consistentes para alcanzar y comprometer agencias objetivo con outreach personalizado a escala
                             </div>
                         </div>
                         <div class="box">
                             <div class="box-title">
-                                <i class="fas fa-handshake"></i> Closing: Win Deals Faster
+                                <i class="fas fa-handshake"></i> Closing: Ganar Deals Más Rápido
                             </div>
                             <div class="box-content">
-                                Improve deal close rate and shorten sales cycle through consultative discovery and optimized processes
+                                Mejorar la tasa de cierre de deals y acortar el ciclo de ventas a través de descubrimiento consultivo y procesos optimizados
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-cogs"></i> THE SYSTEM: TWO PILLARS
+                        <i class="fas fa-cogs"></i> LA HOJA DE RUTA DE 6 MESES
                     </div>
                     <p class="intro-text">
-                        This integrated system ensures we have both the lead generation capacity and the closing effectiveness needed to scale new-client revenue consistently:
+                        Un camino claro desde la construcción hasta la independencia operativa:
                     </p>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-rocket"></i> Pillar 1: Prospecting (Lead Generation)
+                            <i class="fas fa-rocket"></i> Q1 (Enero - Marzo 2026): CONSTRUIR Y OPTIMIZAR
                         </div>
                         <ul>
-                            <li><span class="highlight">Multiple outbound channels:</span> Cold email, LinkedIn (HeyReach), cold calling, automated contact form submissions</li>
-                            <li><span class="highlight">Video enhancement:</span> Personalized video at every touchpoint to stand out and build trust</li>
-                            <li><span class="highlight">Consistent qualified leads:</span> Target of 5-8 new qualified leads per month from our system</li>
-                            <li><span class="highlight">Outcome:</span> Predictable pipeline to fuel new-client revenue growth</li>
+                            <li><span class="highlight">Objetivo Primario:</span> Construir un sistema multicanal de prospecting que genere 5-8 leads calificados/mes de manera consistente</li>
+                            <li><span class="highlight">Objetivo Secundario:</span> Refinar el proceso de closing a través de descubrimiento consultivo y activos post-llamada mejorados</li>
+                            <li><span class="highlight">Resultado:</span> Sistema funcional de punta a punta (prospecting → closing) con datos limpios y procesos documentados</li>
                         </ul>
                     </div>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-handshake"></i> Pillar 2: Closing (Deal Acceleration)
+                            <i class="fas fa-user-tie"></i> Q2 (Abril - Junio 2026): OPTIMIZAR, ENTRENAR Y TRANSICIONAR
                         </div>
                         <ul>
-                            <li><span class="highlight">Consultative discovery approach:</span> Hypothesis-driven validation using research and personalized decks</li>
-                            <li><span class="highlight">Shorter, cleaner sales cycle:</span> Get to value faster, reduce deal stalling with post-call process and leave-behind assets</li>
-                            <li><span class="highlight">Video support throughout:</span> Video recaps and visual tools help champions sell internally</li>
-                            <li><span class="highlight">Outcome:</span> Higher close rates, faster deals, more predictable revenue</li>
+                            <li><span class="highlight">Objetivo Primario:</span> Optimizar basado en datos de Q1—refinar mensajería, video y timelines de entrega para mayor efectividad</li>
+                            <li><span class="highlight">Objetivo Secundario:</span> Contratar y entrenar a un líder de ventas para tomar la responsabilidad del cierre diario independientemente</li>
+                            <li><span class="highlight">Resultado:</span> Sistema completamente optimizado con un líder de ventas operando independientemente—ya no eres cuello de botella</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-forward"></i> Q3 (Julio - Septiembre 2026): ENFOQUE ESTRATÉGICO
+                        </div>
+                        <ul>
+                            <li><span class="highlight">Libertad de Rol:</span> Sales system funciona independientemente—enfocado en estrategia y nuevas iniciativas</li>
+                            <li><span class="highlight">Predicción de Ingresos:</span> Datos y dashboards permiten forecasting preciso sin micromanagement diario</li>
+                            <li><span class="highlight">Escalado:</span> Sistema probado puede replicarse, duplicarse o expandirse a nuevos segmentos de mercado</li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-database"></i> FOUNDATION: DATA & PROCESS DOCUMENTATION
+                        <i class="fas fa-database"></i> FUNDACIÓN: DATOS, PROCESOS Y ANÁLISIS
                     </div>
                     <p class="intro-text">
-                        Both pillars require clean data and documented processes so the system can be operationalized and improved over time:
+                        Ambos pilares requieren datos limpios, procesos documentados y análisis continuo para que el sistema pueda operacionalizarse, mejorarse y eventualmente funcionar sin involucramiento diario:
                     </p>
                     <ul style="color: #333333; padding-left: 20px;">
-                        <li>Clean pipeline data to track lead source, conversion rates, close rates, cycle length</li>
-                        <li>Document the discovery approach and closing process so it's repeatable and teachable</li>
-                        <li>Establish metrics and dashboards that show what's working and where to optimize</li>
-                        <li>Create the foundation for someone else to eventually take over day-to-day closing using a proven, instrumented system</li>
+                        <li>Datos limpios de pipeline para rastrear fuente de lead, tasas de conversión, tasas de cierre, duración del ciclo</li>
+                        <li>Documentar el enfoque de descubrimiento y el proceso de cierre para que sea repetible y enseñable</li>
+                        <li>Establecer métricas y dashboards que muestren qué funciona y dónde optimizar</li>
+                        <li>Construir la fundación analítica para forecasting preciso y toma de decisiones data-driven</li>
+                        <li>Crear la fundación para que alguien más eventualmente se haga cargo del cierre diario usando un sistema probado e instrumentado</li>
                     </ul>
                 </div>
             </div>
-            
+
             <!-- Tab 2: Q1 Plan -->
             <div class="tab-content" id="tab-1">
-                
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-bullseye"></i> Q1 FOCUS: BUILD & ENHANCE
+                        <i class="fas fa-bullseye"></i> ENFOQUE Q1: CONSTRUIR Y MEJORAR
                     </div>
                     <p class="intro-text">
-                        Q1 2026 has two concurrent tracks: <span class="highlight">Enhance current outbound operations</span> (immediate wins from existing channels) and <span class="highlight">Launch new initiatives</span> (build capacity for sustained lead generation). Both feed the same goal: <span class="highlight">5-8 qualified leads per month by Q1 end</span>.
+                        Q1 2026 tiene dos pistas concurrentes: <span class="highlight">Mejorar las operaciones outbound actuales</span> (victorias inmediatas de canales existentes) e <span class="highlight">Lanzar nuevas iniciativas</span> (construir capacidad para generación sostenida de leads). Ambas alimentan el mismo objetivo: <span class="highlight">5-8 leads calificados por mes al final de Q1</span>.
                     </p>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-zap"></i> ENHANCE CURRENT OUTBOUND OPERATIONS
+                        <i class="fas fa-zap"></i> MEJORAR OPERACIONES OUTBOUND ACTUALES
                     </div>
-                    <p class="intro-text">Optimize the channels we already have in place to generate immediate qualified leads:</p>
-                    
+                    <p class="intro-text">Optimizar los canales que ya tenemos en lugar para generar leads calificados inmediatos:</p>
+
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-envelope"></i> Cold Email Campaigns
+                            <i class="fas fa-envelope"></i> Campañas de Email Frío
                         </div>
                         <ul>
-                            <li><span class="highlight">Action:</span> Reactivate paused campaigns (excluding active sequences)</li>
-                            <li><span class="highlight">Enhancement:</span> Embed personalized video intros to increase open/click rates and engagement</li>
-                            <li><span class="highlight">Expected Impact:</span> Immediate lift in response rates from video pattern interrupt</li>
+                            <li><span class="highlight">Acción:</span> Reactivar campañas pausadas (excluyendo secuencias activas)</li>
+                            <li><span class="highlight">Mejora:</span> Incrustar intros de video personalizado para aumentar tasas de apertura/clics y engagement</li>
+                            <li><span class="highlight">Impacto Esperado:</span> Elevación inmediata en tasas de respuesta desde el patrón de interrupción por video</li>
                         </ul>
                     </div>
-                    
+
                     <div class="subsection">
                         <div class="subsection-title">
                             <i class="fas fa-linkedin"></i> LinkedIn Outbound (HeyReach)
                         </div>
                         <ul>
-                            <li><span class="highlight">Action:</span> Expand current campaigns across more target segments</li>
-                            <li><span class="highlight">Enhancement:</span> Integrate personalized video messages in connection requests and follow-ups to stand out from text-only competitors</li>
-                            <li><span class="highlight">Expected Impact:</span> Higher connection acceptance and meeting conversion</li>
+                            <li><span class="highlight">Acción:</span> Expandir campañas actuales a través de más segmentos objetivo</li>
+                            <li><span class="highlight">Mejora:</span> Integrar mensajes de video personalizados en solicitudes de conexión y seguimientos para destacar entre competidores solo de texto</li>
+                            <li><span class="highlight">Impacto Esperado:</span> Mayor aceptación de conexión y conversión a meetings</li>
                         </ul>
                     </div>
-                    
+
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-phone"></i> Cold Calling (Titan X Pilot)
+                            <i class="fas fa-phone"></i> Llamadas Frías (Titan X Pilot)
                         </div>
                         <ul>
-                            <li><span class="highlight">Action:</span> Add Titan X leads into the outbound rotation for direct conversation</li>
-                            <li><span class="highlight">Status:</span> NEW addition for Q1—complements email and LinkedIn with live voice engagement</li>
-                            <li><span class="highlight">Expected Impact:</span> Faster qualification and relationship building for high-priority accounts</li>
+                            <li><span class="highlight">Acción:</span> Agregar leads Titan X a la rotación outbound para conversación directa</li>
+                            <li><span class="highlight">Estado:</span> Nuevo para Q1—complementa email y LinkedIn con engagement de voz viva</li>
+                            <li><span class="highlight">Impacto Esperado:</span> Calificación más rápida y construcción de relaciones para cuentas de alta prioridad</li>
                         </ul>
                     </div>
-                    
+
                     <div class="subsection">
                         <div class="subsection-title">
                             <i class="fas fa-redo"></i> Lead Rehashing (Re-engagement)
                         </div>
                         <ul>
-                            <li><span class="highlight">Action:</span> You (CRO) personally re-engage "Closed-Lost" or stalled leads from 2025 with hyper-personal video approach</li>
-                            <li><span class="highlight">Why It Works:</span> Previous conversations + fresh video from you = relationship reset and second chance</li>
-                            <li><span class="highlight">Expected Impact:</span> Convert 5-10% of stalled opportunities into active pipeline</li>
+                            <li><span class="highlight">Acción:</span> Personalmente re-comprometer leads "Closed-Lost" o estancados de 2025 con enfoque hyper-personal de video</li>
+                            <li><span class="highlight">Por Qué Funciona:</span> Conversaciones previas + video fresco = reinicio de relación y segunda oportunidad</li>
+                            <li><span class="highlight">Impacto Esperado:</span> Convertir 5-10% de oportunidades estancadas en pipeline activo</li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-rocket"></i> NEW INITIATIVES FOR Q1
+                        <i class="fas fa-rocket"></i> NUEVAS INICIATIVAS PARA Q1
                     </div>
-                    <p class="intro-text">Launch scalable systems that generate consistent qualified leads and reduce dependency on personal outreach:</p>
-                    
+                    <p class="intro-text">Lanzar sistemas escalables que generen leads calificados consistentes y reduzcan la dependencia de outreach personal:</p>
+
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-robot"></i> Initiative 1A: Automated Contact Form Agent (Apify)
+                            <i class="fas fa-robot"></i> Iniciativa 1A: Agente de Formulario de Contacto Automatizado (Apify)
                         </div>
                         <ul>
-                            <li><span class="highlight">Status:</span> Building in Dec 2025 • Launch: January 2026</li>
-                            <li><span class="highlight">What It Is:</span> Custom automation tool that submits personalized pitches to agency contact forms at scale</li>
-                            <li><span class="highlight">Scale:</span> 5,000+ submissions/month generating <span class="highlight">5-8 qualified leads/month</span></li>
-                            <li><span class="highlight">Why It Matters:</span> New channel to reach prospects outside email/LinkedIn gatekeeping—breaks through to decision-makers who use contact forms</li>
+                            <li><span class="highlight">Estado:</span> Construyendo en Dic 2025 • Lanzamiento: Enero 2026</li>
+                            <li><span class="highlight">Qué es:</span> Herramienta de automatización personalizada que envía pitches personalizados a formularios de contacto de agencias a escala</li>
+                            <li><span class="highlight">Escala:</span> 5,000+ envíos/mes generando <span class="highlight">5-8 leads calificados/mes</span></li>
+                            <li><span class="highlight">Por Qué Importa:</span> Nuevo canal para alcanzar prospectos fuera del gatekeeping de email/LinkedIn—rompe a través de tomadores de decisiones que usan formularios de contacto</li>
                         </ul>
                     </div>
-                    
+
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-eye"></i> Initiative 1B: Silent Visitor Follow-Up (HubSpot Buyer Intent)
+                            <i class="fas fa-eye"></i> Iniciativa 1B: Seguimiento de Visitante Silencioso (HubSpot Buyer Intent)
                         </div>
                         <ul>
-                            <li><span class="highlight">The Challenge:</span> Many prospects read the Contact Us message and visit our website, but don't reply directly</li>
-                            <li><span class="highlight">The Solution:</span> HubSpot identifies when a company we messaged visits our site → Auto-assigned to you for immediate follow-up</li>
-                            <li><span class="highlight">Why It Matters:</span> Converts warm, interested prospects into meetings while they're engaged—highest intent signal available</li>
+                            <li><span class="highlight">El Desafío:</span> Muchos prospectos leen el mensaje de Contáctenos y visitan nuestro sitio web, pero no responden directamente</li>
+                            <li><span class="highlight">La Solución:</span> HubSpot identifica cuándo una empresa a la que mensajeamos visita nuestro sitio → Auto-asignada para seguimiento inmediato</li>
+                            <li><span class="highlight">Por Qué Importa:</span> Convierte prospectos tibios e interesados en meetings mientras están comprometidos—señal de intención más alta disponible</li>
                         </ul>
                     </div>
-                    
+
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-video"></i> Video Prospecting: Hybrid Personalization
+                            <i class="fas fa-video"></i> Video Prospecting: Personalización Híbrida
                         </div>
                         <ul>
-                            <li><span class="highlight">How It Works:</span> Record high-quality core videos once (Elevator Pitch, Case Study, Hypothesized Deck Walk-through) + use AI tools (Gan.AI, Sendspark) to auto-generate personalized intros with prospect name/company inserted via lip-sync</li>
-                            <li><span class="highlight">Deployment:</span> Across cold email, LinkedIn, follow-up sequences, and form agent submissions</li>
-                            <li><span class="highlight">Why It Works:</span> Pattern interrupt (video) → Personalization (name/company) → Immediate trust and authority vs. text-only competitors</li>
+                            <li><span class="highlight">Cómo Funciona:</span> Grabar videos core de alta calidad una vez (Elevator Pitch, Caso de Estudio, Paseo por Deck Hipotesizado) + usar herramientas de AI (Gan.AI, Sendspark) para generar auto-intros personalizados con nombre de prospecto/empresa insertados vía lip-sync</li>
+                            <li><span class="highlight">Despliegue:</span> A través de email frío, LinkedIn, secuencias de seguimiento y envíos de agente de formulario</li>
+                            <li><span class="highlight">Por Qué Funciona:</span> Patrón de interrupción (video) → Personalización (nombre/empresa) → Confianza y autoridad inmediata vs. competidores solo de texto</li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-handshake"></i> PILLAR 2: CLOSING (DEAL ACCELERATION)
+                        <i class="fas fa-handshake"></i> PILAR 2: CLOSING (ACELERACIÓN DE DEALS)
                     </div>
-                    <p class="intro-text">Improving how we close deals through consultative discovery, faster cycles, and video-supported processes.</p>
-                    
+                    <p class="intro-text">Mejorar cómo cerramos deals a través de descubrimiento consultivo, ciclos más rápidos y procesos respaldados por video.</p>
+
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-comments"></i> Discovery Call Transformation (Hypothesis-Driven)
+                            <i class="fas fa-comments"></i> Transformación de Llamada de Descubrimiento (Impulsada por Hipótesis)
                         </div>
                         <ul>
-                            <li><span class="highlight">The Shift:</span> From interrogation → Consultative validation</li>
-                            <li><span class="highlight">Before Call:</span> Research prospect (LinkedIn, website, job postings) + form hypothesis about services, roles needed, pain points</li>
-                            <li><span class="highlight">Build Visual Discovery Deck:</span> Company name, service offerings, likely open roles, hypothesized pain points</li>
-                            <li><span class="highlight">Opening:</span> "I'm not going to waste your time with questions I already researched. Here's my hypothesis—validate or correct me."</li>
-                            <li><span class="highlight">Outcome:</span> Consultant positioning, faster to value, higher close rates, prospects feel respected</li>
+                            <li><span class="highlight">El Cambio:</span> De interrogación → Validación consultiva</li>
+                            <li><span class="highlight">Antes de Llamada:</span> Investigar prospecto (LinkedIn, sitio web, publicaciones de trabajo) + formar hipótesis sobre servicios, roles necesarios, puntos de dolor</li>
+                            <li><span class="highlight">Construir Deck de Descubrimiento Visual:</span> Nombre de empresa, ofertas de servicios, roles abiertos probables, puntos de dolor hipotesizados</li>
+                            <li><span class="highlight">Apertura:</span> "No voy a desperdiciar tu tiempo con preguntas que ya investigué. Aquí está mi hipótesis—valida o corrige."</li>
+                            <li><span class="highlight">Resultado:</span> Posicionamiento de consultor, más rápido al valor, tasas de cierre más altas, prospectos se sienten respetados</li>
                         </ul>
                     </div>
-                    
+
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-paper-plane"></i> Post-Call Process Improvement with AlignedUp
+                            <i class="fas fa-paper-plane"></i> Mejora del Proceso Post-Llamada con AlignedUp
                         </div>
                         <ul>
-                            <li><span class="highlight">Current State:</span> We're already using AlignedUp digital sales rooms—now upgrading to paid version for full features</li>
-                            <li><span class="highlight">Enhancement:</span> Digital sales room creates interactive, personalized post-call experience for prospects and their internal teams</li>
-                            <li><span class="highlight">Contents:</span> Discovery deck, video recap, ROI calculator, next steps, and internal champion tools</li>
-                            <li><span class="highlight">Why It Matters:</span> Consolidates all assets in one shareable space—helps champions build consensus internally without deal stalling</li>
-                            <li><span class="highlight">Expected Outcome:</span> Higher close rates, faster deal progression, reduced time between discovery and proposal</li>
+                            <li><span class="highlight">Estado Actual:</span> Ya estamos usando salas de ventas digitales AlignedUp—ahora actualizar a versión pagada para características completas</li>
+                            <li><span class="highlight">Mejora:</span> La sala de ventas digital crea experiencia post-llamada interactiva y personalizada para prospectos y sus equipos internos</li>
+                            <li><span class="highlight">Contenidos:</span> Deck de descubrimiento, video recapitulativo, calculadora de ROI, próximos pasos y herramientas de campeón interno</li>
+                            <li><span class="highlight">Por Qué Importa:</span> Consolida todos los activos en un espacio compartible único—ayuda a campeones a construir consenso internamente sin estancamiento de deals</li>
+                            <li><span class="highlight">Resultado Esperado:</span> Tasas de cierre más altas, progresión de deals más rápida, tiempo reducido entre descubrimiento y propuesta</li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-crown"></i> WHY THIS APPROACH WINS
+                        <i class="fas fa-check-circle"></i> POR QUÉ ESTE ENFOQUE GANA
                     </div>
-                    <div class="box-grid">
-                        <div class="box">
-                            <div class="box-title">
-                                <i class="fas fa-layer-group"></i> Balanced System
-                            </div>
-                            <div class="box-content">
-                                Prospecting + closing optimized together = more leads AND higher close rates
-                            </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-balance-scale"></i> Sistema Balanceado
                         </div>
-                        <div class="box">
-                            <div class="box-title">
-                                <i class="fas fa-video"></i> Video Throughout
-                            </div>
-                            <div class="box-content">
-                                From lead gen to discovery to close, video builds trust and stands out
-                            </div>
+                        <ul>
+                            <li>Prospecting + closing optimizados juntos = más leads Y tasas de cierre más altas</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-video"></i> Video en Todos Lados
                         </div>
-                        <div class="box">
-                            <div class="box-title">
-                                <i class="fas fa-check-double"></i> Repeatable & Teachable
-                            </div>
-                            <div class="box-content">
-                                Documented processes ready for someone else to execute in Q2
-                            </div>
+                        <ul>
+                            <li>De generación de leads a descubrimiento a cierre, video construye confianza y destaca</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-repeat"></i> Repetible y Enseñable
                         </div>
-                        <div class="box">
-                            <div class="box-title">
-                                <i class="fas fa-chart-bar"></i> Measurable Results
-                            </div>
-                            <div class="box-content">
-                                Clean data shows what works so we can optimize and scale
-                            </div>
+                        <ul>
+                            <li>Procesos documentados listos para que alguien más ejecute en Q2</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-chart-bar"></i> Resultados Medibles
                         </div>
+                        <ul>
+                            <li>Datos limpios muestren qué funciona para que optimicemos y escalemos</li>
+                        </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-tools"></i> SUPPORTING INFRASTRUCTURE
+                        <i class="fas fa-cogs"></i> INFRAESTRUCTURA DE APOYO
                     </div>
-                    <div class="box-grid">
-                        <div class="box">
-                            <div class="box-title">
-                                <i class="fas fa-database"></i> Data Hygiene
-                            </div>
-                            <div class="box-content">
-                                Clean Nearshore pipeline data → Reliable dashboards to track what works
-                            </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-database"></i> Higiene de Datos
                         </div>
-                        <div class="box">
-                            <div class="box-title">
-                                <i class="fas fa-globe"></i> Nearshore Website
-                            </div>
-                            <div class="box-content">
-                                2-3 page landing destination for form agent + video traffic
-                            </div>
+                        <ul>
+                            <li>Datos limpios de pipeline de Nearshore → Dashboards confiables para rastrear qué funciona</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-globe"></i> Sitio Web Nearshore
                         </div>
-                        <div class="box">
-                            <div class="box-title">
-                                <i class="fas fa-calculator"></i> Staff Aug Calculator
-                            </div>
-                            <div class="box-content">
-                                Self-service ROI tool for prospects
-                            </div>
+                        <ul>
+                            <li>Destino de landing de 2-3 páginas para agente de formulario + tráfico de video</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-calculator"></i> Calculadora de Staff Augmentation
                         </div>
-                        <div class="box">
-                            <div class="box-title">
-                                <i class="fas fa-users"></i> Swimless Platform
-                            </div>
-                            <div class="box-content">
-                                Talent pool visibility (900+ profiles)
-                            </div>
+                        <ul>
+                            <li>Herramienta ROI de autoservicio para prospectos</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-users"></i> Plataforma Swimless
                         </div>
+                        <ul>
+                            <li>Visibilidad del pool de talento (900+ perfiles)</li>
+                        </ul>
                     </div>
                 </div>
             </div>
-            
+
             <!-- Tab 3: Q2 Plan -->
             <div class="tab-content" id="tab-2">
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-calendar"></i> Q2 PLAN: OPTIMIZE, TRAIN & TRANSITION
+                        <i class="fas fa-calendar"></i> PLAN Q2: OPTIMIZAR, ENTRENAR Y TRANSICIONAR
                     </div>
                     <p class="intro-text">
-                        Q2 builds on what Q1 establishes. The focus is to <span class="highlight">optimize the system that's working, bring in a sales leader to learn and execute it, and train them to independently own the closing process</span>.
+                        Q2 se construye sobre lo que Q1 establece. El enfoque es <span class="highlight">optimizar el sistema que funciona, traer un líder de ventas para aprenderlo y ejecutarlo, y entrenarlo para que posea el proceso de cierre independientemente</span>.
                     </p>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-rocket"></i> PILLAR 1: PROSPECTING (CONTINUED & OPTIMIZED)
+                        <i class="fas fa-rocket"></i> PROSPECTING: CONTINUADO Y OPTIMIZADO
                     </div>
-                    <p class="intro-text">Refine what's working from Q1; scale what delivers results.</p>
+                    <p class="intro-text">Refinar qué funciona de Q1; escalar qué entrega resultados.</p>
                     <div class="subsection">
                         <ul>
-                            <li><span class="highlight">Continue generating qualified leads</span> through the multi-channel system built in Q1</li>
-                            <li><span class="highlight">Optimize based on Q1 data:</span> Which channels deliver best-qualified leads? Which video approaches resonate most?</li>
-                            <li><span class="highlight">Scale winners:</span> Double down on what works, iterate or pause what doesn't</li>
+                            <li><span class="highlight">Continuar generando leads calificados</span> a través del sistema multicanal construido en Q1</li>
+                            <li><span class="highlight">Optimizar basado en datos de Q1:</span> ¿Qué canales generan leads mejor calificados? ¿Qué enfoques de video resuenan más?</li>
+                            <li><span class="highlight">Escalar ganadores:</span> Duplicar lo que funciona, iterar o pausar lo que no funciona</li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-magnifying-glass"></i> AUDIT & REVIEW: OPTIMIZATION FOCUS
+                        <i class="fas fa-magnifying-glass"></i> AUDITORÍA Y REVISIÓN: ENFOQUE DE OPTIMIZACIÓN
                     </div>
-                    <p class="intro-text">Systematically review what worked in Q1 and improve for Q2 and beyond:</p>
+                    <p class="intro-text">Revisar sistemáticamente qué funcionó en Q1 y mejorar para Q2 y más allá:</p>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-envelope"></i> Messaging Audit
+                            <i class="fas fa-envelope"></i> Auditoría de Mensajes
                         </div>
                         <ul>
-                            <li><span class="highlight">Review:</span> Which cold email subject lines and body copy drove highest open/response rates?</li>
-                            <li><span class="highlight">Refine:</span> Messaging frameworks proven to work across all outbound channels</li>
-                            <li><span class="highlight">Apply:</span> Updated messaging to LinkedIn, cold calling, and form submissions</li>
+                            <li><span class="highlight">Revisar:</span> ¿Qué líneas de asunto de email frío y copias de cuerpo generaron mayores tasas de apertura/respuesta?</li>
+                            <li><span class="highlight">Refinar:</span> Marcos de mensajes probados para funcionar a través de todos los canales outbound</li>
+                            <li><span class="highlight">Aplicar:</span> Mensajes actualizados a LinkedIn, llamadas frías y envíos de formularios</li>
                         </ul>
                     </div>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-video"></i> Video Delivery Review
+                            <i class="fas fa-video"></i> Revisión de Entrega de Video
                         </div>
                         <ul>
-                            <li><span class="highlight">Analyze:</span> Which video types (elevator pitch, case study, hypothesized deck) resonated most?</li>
-                            <li><span class="highlight">Measure:</span> Video click-through rates, engagement duration, and conversion to meeting booked</li>
-                            <li><span class="highlight">Optimize:</span> Production quality, pacing, and personalization approach for higher impact</li>
+                            <li><span class="highlight">Analizar:</span> ¿Qué tipos de video (elevator pitch, caso de estudio, deck hipotesizado) resonaron más?</li>
+                            <li><span class="highlight">Medir:</span> Tasas de clics de video, duración de engagement y conversión a meeting reservado</li>
+                            <li><span class="highlight">Optimizar:</span> Calidad de producción, ritmo y enfoque de personalización para mayor impacto</li>
                         </ul>
                     </div>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-clock"></i> Delivery Timeline Optimization
+                            <i class="fas fa-clock"></i> Optimización de Timeline de Ventas
                         </div>
                         <ul>
-                            <li><span class="highlight">Map:</span> Average time from initial outreach → meeting → discovery call → proposal → close</li>
-                            <li><span class="highlight">Identify:</span> Where deals stall and why—is it messaging, timing, discovery approach, or follow-up?</li>
-                            <li><span class="highlight">Reduce:</span> Cycle length through faster follow-ups, better asset prep, and momentum maintenance</li>
+                            <li><span class="highlight">Mapear:</span> Tiempo promedio de outreach inicial → meeting → llamada de descubrimiento → propuesta → cierre</li>
+                            <li><span class="highlight">Identificar:</span> Dónde se estancan los deals y por qué—¿es mensajería, timing, enfoque de descubrimiento o seguimiento?</li>
+                            <li><span class="highlight">Reducir:</span> Duración del ciclo a través de seguimientos más rápidos, mejor preparación de activos y mantenimiento de momentum</li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-handshake"></i> PILLAR 2: CLOSING (OPTIMIZE & TRAIN)
+                        <i class="fas fa-handshake"></i> CLOSING: OPTIMIZAR Y ENTRENAR
                     </div>
-                    <p class="intro-text">Refine the discovery and closing process; train the new sales leader to own it.</p>
+                    <p class="intro-text">Refinar proceso de descubrimiento y cierre; entrenar al nuevo líder de ventas para que lo posea.</p>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-comments"></i> Optimize Discovery & Closing Process
+                            <i class="fas fa-lightbulb"></i> Refinamiento de Estrategia de Descubrimiento
                         </div>
                         <ul>
-                            <li><span class="highlight">Refine hypothesis-driven discovery</span> based on Q1 learnings—what discovery approach drives highest close rates?</li>
-                            <li><span class="highlight">Optimize sales cycle:</span> How long does each stage actually take? Where do deals stall? How do we keep momentum?</li>
-                            <li><span class="highlight">Document the playbook:</span> Clear, teachable steps for discovery, validation, and closing</li>
+                            <li><span class="highlight">Refinar descubrimiento impulsado por hipótesis</span> basado en aprendizajes de Q1—¿qué enfoque de descubrimiento genera mayores tasas de cierre?</li>
+                            <li><span class="highlight">Optimizar ciclo de ventas:</span> ¿Cuánto tiempo toma realmente cada etapa? ¿Dónde se estancan los deals? ¿Cómo mantenemos momentum?</li>
+                            <li><span class="highlight">Documentar el playbook:</span> Pasos claros y enseñables para descubrimiento, validación y cierre</li>
                         </ul>
                     </div>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-user-tie"></i> Bring in Sales Leader & Train
+                            <i class="fas fa-user-tie"></i> Traer Líder de Ventas y Entrenar
                         </div>
                         <ul>
-                            <li><span class="highlight">Hire/onboard sales professional</span> to take over day-to-day closing</li>
-                            <li><span class="highlight">Q2 is training phase:</span> They work through deals with you, learn the approach, ask questions, understand the nuances</li>
-                            <li><span class="highlight">By end of Q2:</span> They're executing the closing process independently while you review and advise</li>
-                            <li><span class="highlight">Goal:</span> Create ownership so closing doesn't depend on you anymore</li>
+                            <li><span class="highlight">Contratar/incorporar profesional de ventas</span> para tomar la responsabilidad del cierre diario</li>
+                            <li><span class="highlight">Q2 es fase de entrenamiento:</span> Trabajan deals contigo, aprenden el enfoque, hacen preguntas, entienden los matices</li>
+                            <li><span class="highlight">Al final de Q2:</span> Ejecutando el proceso de cierre independientemente mientras revisas y asesoras</li>
+                            <li><span class="highlight">Objetivo:</span> Crear propiedad para que el cierre no dependa de ti más</li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-database"></i> STRENGTHEN DATA & FORECASTING INFRASTRUCTURE
+                        <i class="fas fa-database"></i> INFRAESTRUCTURA DE DATOS PARA PRONÓSTICO PRECISO
+                    </div>
+                    <p class="intro-text">Construir la fundación analítica que permite predicción de ingresos confiable y toma de decisiones data-driven:</p>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-cogs"></i> Limpieza y Configuración
+                        </div>
+                        <ul>
+                            <li><span class="highlight">Limpieza de datos de pipeline:</span> Consolidar leads, estandarizar campos, eliminar duplicados</li>
+                            <li><span class="highlight">Configuración de dashboards:</span> Lead sources, tasas de conversión, tasas de cierre, duración del ciclo, pipeline forecast</li>
+                            <li><span class="highlight">Integración:</span> Asegurar que HubSpot, Apollo, Aircall fluyen datos correctamente a dashboards</li>
+                        </ul>
                     </div>
                     <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-chart-line"></i> Reportes y Análisis
+                        </div>
                         <ul>
-                            <li><span class="highlight">Establish clear metrics:</span> Lead source, conversion rates, close rate, cycle length, deal size</li>
-                            <li><span class="highlight">Build dashboards:</span> Real-time visibility into pipeline, conversion, and forecasting</li>
-                            <li><span class="highlight">Create the system:</span> Data flows automatically so we can see what's working and forecast accurately</li>
-                            <li><span class="highlight">Enable independence:</span> The sales leader has the data they need to make decisions without constant guidance</li>
+                            <li><span class="highlight">Reportes semanales/mensuales:</span> Rastrear qué funciona, dónde optimizar, tendencias de performance</li>
+                            <li><span class="highlight">Modelo de pronóstico:</span> Predicción de ingresos basada en pipeline actual y tasas históricas</li>
+                            <li><span class="highlight">Habilitar independencia:</span> El líder de ventas tiene los datos que necesita para tomar decisiones sin orientación constante</li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-flag-checkered"></i> Q2 END STATE: THREE PILLARS OF SUCCESS
+                        <i class="fas fa-flag-checkered"></i> ESTADO FINAL DE Q2: TRES PILARES DEL ÉXITO
                     </div>
-                    <p class="intro-text">By the end of Q2, we will have achieved:</p>
+                    <p class="intro-text">Al final de Q2, habrán logrado:</p>
                     <div style="margin-top: 30px;">
                         <div class="metric-card">
                             <div class="metric-label">
-                                <i class="fas fa-check"></i> Fully Optimized Sales System (Prospect → Close)
+                                <i class="fas fa-check"></i> Sistema de Ventas Completamente Optimizado
                             </div>
                             <div class="box-content" style="margin-top: 10px; color: #333333;">
-                                From lead generation through closing, the system is refined, documented, and producing consistent results. Messaging is proven, video approaches are optimized, and delivery timelines are predictable.
+                                De generación de leads hasta cierre, el sistema está refinado, documentado y produciendo resultados consistentes.
                             </div>
                         </div>
-                        
+
                         <div class="metric-card">
                             <div class="metric-label">
-                                <i class="fas fa-check"></i> Sales Leader in Place & Operating Independently
+                                <i class="fas fa-check"></i> Líder de Ventas en Lugar y Operando Independientemente
                             </div>
                             <div class="box-content" style="margin-top: 10px; color: #333333;">
-                                A dedicated sales professional is executing the closing process, managing deals, and owning results. They've been trained on the consultative discovery approach, understand the nuances, and can operate independently while you advise on strategic deals.
+                                Un profesional de ventas dedicado está ejecutando el proceso de cierre, gestionando deals y siendo dueño de resultados.
                             </div>
                         </div>
-                        
+
                         <div class="metric-card">
                             <div class="metric-label">
-                                <i class="fas fa-check"></i> Data-Driven Forecasting & Operations
+                                <i class="fas fa-check"></i> Operaciones Impulsadas por Datos
                             </div>
                             <div class="box-content" style="margin-top: 10px; color: #333333;">
-                                Clear metrics, dashboards, and forecasting model in place so we can predict revenue with confidence. Lead source, conversion rates, close rate, and cycle length are all tracked and transparent, enabling the sales leader to operate without daily micromanagement.
+                                Métricas claras, dashboards y modelo de pronóstico en lugar para que podamos predecir ingresos con confianza.
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <!-- Tab 4: Summary -->
+
+            <!-- Tab 4: New Costs -->
             <div class="tab-content" id="tab-3">
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-chart-bar"></i> EXECUTIVE SUMMARY: 6-MONTH ROADMAP
+                        <i class="fas fa-plus-circle"></i> COSTOS NUEVOS - Q1-Q2 2026
                     </div>
                     <p class="intro-text">
-                        This plan outlines a clear progression: Build a consistent system for new-client revenue (Q1) → Optimize and transition ownership to a sales leader (Q2) → Step into a strategic role (H2 2026).
+                        Esta sección describe <span class="highlight">SOLO costos nuevos</span>—inversiones específicas de este plan RevOps. Todos los números son <span class="highlight">estimaciones ballpark</span> para propósitos de planificación. Una vez revisados, aprobados e investigados, se proporcionarán cifras de presupuesto confirmadas y detalladas.
                     </p>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-briefcase"></i> BUSINESS CASE (THE FOUNDATION)
+                        <i class="fas fa-chart-bar"></i> RESUMEN DE INVERSIÓN
+                    </div>
+                    <table class="cost-summary-table">
+                        <thead>
+                            <tr>
+                                <th>Plataforma / Recurso</th>
+                                <th>Costo Mensual</th>
+                                <th>Q1 (3 meses)</th>
+                                <th>Q2 (3 meses)</th>
+                                <th>Total Q1-Q2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Vidyard (Video AI)</strong></td>
+                                <td>$120/mes</td>
+                                <td>$360</td>
+                                <td>$360</td>
+                                <td><strong>$720</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data Analyst Nearshore (Feb-May)</strong></td>
+                                <td>$700-1,000/mes</td>
+                                <td>$1,400-2,000</td>
+                                <td>$2,100-3,000</td>
+                                <td><strong>$3,500-5,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>AlignedUp</strong></td>
+                                <td>$60 (Q1) → $120 (Q2)</td>
+                                <td>$180</td>
+                                <td>$240</td>
+                                <td><strong>$420</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Apify Actor Deployment</strong></td>
+                                <td>$80/mes</td>
+                                <td>$240</td>
+                                <td>$240</td>
+                                <td><strong>$480</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Director de Ventas</strong></td>
+                                <td>$0 (Q1) → $4,000 (Q2)</td>
+                                <td>$0</td>
+                                <td>$12,000</td>
+                                <td><strong>$12,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Horas de Entrenamiento (Q2 Mes 1)</strong></td>
+                                <td>$1,200-1,500 (único)</td>
+                                <td>$0</td>
+                                <td>$1,200-1,500</td>
+                                <td><strong>$1,200-1,500</strong></td>
+                            </tr>
+                            <tr style="background: #FFF0EE; font-weight: 700;">
+                                <td colspan="2"><strong>TOTAL INVERSIÓN</strong></td>
+                                <td><strong>$2,180-2,580</strong></td>
+                                <td><strong>$16,140-17,340</strong></td>
+                                <td><strong>$18,320-19,920</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-video"></i> 1. PLATAFORMA DE VIDEO AI (Vidyard)
                     </div>
                     <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-cogs"></i> Propósito
+                        </div>
                         <ul>
-                            <li><span class="highlight">Build a consistent, effective system</span> for generating new clients and growing revenue each month</li>
-                            <li><span class="highlight">Two pillars:</span> Prospecting (multi-channel lead generation with video) + Closing (consultative discovery with faster cycles)</li>
-                            <li><span class="highlight">Video throughout:</span> From initial outreach through discovery to close, video builds trust and differentiates</li>
-                            <li><span class="highlight">Foundation:</span> Clean data and documented processes so someone else can eventually take over</li>
+                            <li>Video prospecting personalizado para todos los canales de outreach</li>
+                            <li>Grabar una vez, personalizar a escala con AI a través de email, LinkedIn y Apify</li>
+                            <li>Aumentar engagement y tasas de conversión a través de video personalizado</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-dollar-sign"></i> Costo
+                        </div>
+                        <ul>
+                            <li><span class="highlight">$120/mes</span></li>
+                            <li>Q1-Q2 Total: <span class="highlight">$720</span></li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-cogs"></i> Q1 EXECUTION: BUILD THE SYSTEM (JANUARY - MARCH 2026)
+                        <i class="fas fa-chart-line"></i> 2. DATA ANALYST NEARSHORE (Feb - May)
                     </div>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-rocket"></i> Prospecting: Multi-Channel Lead Generation
+                            <i class="fas fa-cogs"></i> Propósito
                         </div>
                         <ul>
-                            <li>Enhance existing channels: Cold email, LinkedIn (HeyReach), Cold calling (TitanX), Lead rehashing</li>
-                            <li>Launch new initiatives: Contact form automation (Apify) + Silent visitor follow-up (HubSpot) → 5-8 qualified leads/month</li>
-                            <li>Video prospecting: Record once, personalize at scale with AI lip-sync across all channels</li>
+                            <li>Limpieza de datos de pipeline de Nearshore</li>
+                            <li>Configuración y mantenimiento de dashboards (lead sources, tasas de conversión, tasas de cierre, ciclo de ventas)</li>
+                            <li>Reportes semanales/mensuales y análisis de performance</li>
+                            <li>Modelo de pronóstico para predicción de ingresos basada en pipeline actual y tasas históricas</li>
                         </ul>
                     </div>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-handshake"></i> Closing: Consultative Discovery & Faster Cycles
+                            <i class="fas fa-dollar-sign"></i> Costo
                         </div>
                         <ul>
-                            <li>Implement hypothesis-driven discovery (research + personalized deck before call)</li>
-                            <li>Upgrade to paid AlignedUp digital sales rooms for better post-call asset consolidation</li>
-                            <li>Video recaps + leave-behind assets to help champions sell internally</li>
-                            <li>Expected outcome: Shorter cycles, higher close rates, less deal stalling</li>
-                        </ul>
-                    </div>
-                    <div class="subsection">
-                        <div class="subsection-title">
-                            <i class="fas fa-database"></i> Infrastructure: Clean Data & Document Process
-                        </div>
-                        <ul>
-                            <li>Clean pipeline data to track lead source, conversion, close rate, cycle length</li>
-                            <li>Document the discovery approach and closing process for replication</li>
-                            <li>Build dashboards so you can see what's working</li>
+                            <li><span class="highlight">$700-1,000/mes</span> (20 hrs/semana, Nearshore LATAM)</li>
+                            <li>Inicio: Febrero 2026</li>
+                            <li>Q1 (Enero-Marzo): <span class="highlight">$1,400-2,000</span> (febrero + marzo solamente)</li>
+                            <li>Q2 (Abril-Junio): <span class="highlight">$2,100-3,000</span> (abril, mayo, junio)</li>
+                            <li>Q1-Q2 Total: <span class="highlight">$3,500-5,000</span></li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-user-tie"></i> Q2 TRANSITION: OPTIMIZE, TRAIN & DELEGATE (APRIL - JUNE 2026)
+                        <i class="fas fa-rocket"></i> 3. ALIGNEDUP (SALAS DE VENTAS DIGITALES)
                     </div>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-trending-up"></i> Optimize the System
+                            <i class="fas fa-cogs"></i> Propósito
                         </div>
                         <ul>
-                            <li>Audit & refine prospecting: Which channels deliver best leads? Scale winners, iterate losers.</li>
-                            <li>Audit & refine closing: What discovery approach drives highest close rates? Optimize the playbook.</li>
-                            <li>Messaging audit, video delivery review, timeline optimization—let Q1 data guide Q2 decisions</li>
+                            <li>Salas de ventas digitales interactivas post-llamada</li>
+                            <li>Consolidar deck de descubrimiento, videos recapitulativos, calculadora de ROI</li>
+                            <li>Ayudar a champions a construir consenso interno</li>
                         </ul>
                     </div>
                     <div class="subsection">
                         <div class="subsection-title">
-                            <i class="fas fa-graduation-cap"></i> Train Sales Leader
+                            <i class="fas fa-dollar-sign"></i> Costo
                         </div>
                         <ul>
-                            <li>Hire a sales professional to take over day-to-day closing</li>
-                            <li>Q2 is training: They work deals with you, learn the approach, understand the nuances</li>
-                            <li>By end of Q2: Operating independently while you advise on strategic deals</li>
+                            <li><span class="highlight">$60/mes</span> (Q1 - un usuario)</li>
+                            <li><span class="highlight">$120/mes</span> (Q2 - dos usuarios con Director)</li>
+                            <li>Q1-Q2 Total: <span class="highlight">$420</span></li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <div class="section">
                     <div class="section-title">
-                        <i class="fas fa-forward"></i> H2 2026 & BEYOND: STRATEGIC FOCUS
+                        <i class="fas fa-cog"></i> 4. APIFY ACTOR DEPLOYMENT (AUTOMATIZACIÓN)
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-cogs"></i> Propósito
+                        </div>
+                        <ul>
+                            <li>Agente automatizado para llenar formularios de contacto a escala</li>
+                            <li>Alcanzar 5,000+ tomadores de decisiones/mes</li>
+                            <li>Generar 5-8 leads calificados/mes desde este canal</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-dollar-sign"></i> Costo
+                        </div>
+                        <ul>
+                            <li><span class="highlight">$80/mes</span></li>
+                            <li>Q1-Q2 Total: <span class="highlight">$480</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-user-tie"></i> 5. DIRECTOR DE VENTAS (NUEVO HIRE)
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-cogs"></i> Propósito
+                        </div>
+                        <ul>
+                            <li>Profesional de ventas dedicado para poseer el cierre diario independientemente</li>
+                            <li>Eliminar cuello de botella operativo</li>
+                            <li>Gestionar pipeline, conducir descubrimiento, cerrar deals, reportar métricas</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-dollar-sign"></i> Costo
+                        </div>
+                        <ul>
+                            <li><span class="highlight">$4,000/mes</span></li>
+                            <li>Inicio: Q2 Mes 1 (Abril 2026)</li>
+                            <li>Q2 Total: <span class="highlight">$12,000</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-graduation-cap"></i> 6. HORAS DE ENTRENAMIENTO (Q2 MES 1)
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-cogs"></i> Propósito
+                        </div>
+                        <ul>
+                            <li>40 horas dedicadas para entrenar al nuevo Director de Ventas</li>
+                            <li>Transferir metodología de descubrimiento y técnicas de cierre</li>
+                            <li>Asegurar ejecución independiente al final de Q2</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-dollar-sign"></i> Costo
+                        </div>
+                        <ul>
+                            <li><span class="highlight">$1,200-1,500</span></li>
+                            <li>Costo único—solo mes 1 de hire de Director</li>
+                            <li>Q2 Total: <span class="highlight">$1,200-1,500</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5: Summary -->
+            <div class="tab-content" id="tab-4">
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-chart-bar"></i> RESUMEN EJECUTIVO: HOJA DE RUTA DE 6 MESES
                     </div>
                     <p class="intro-text">
-                        By end of Q2, you will have achieved three critical outcomes:
+                        Este plan describe una <span class="highlight">progresión clara de tres fases</span>: Construir un sistema consistente para ingresos de nuevos clientes (Q1) → Optimizar y transicionar propiedad a un líder de ventas (Q2) → Ejecutar estrategia de alto nivel mientras el sistema funciona independientemente (Q3+).
+                    </p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-briefcase"></i> CASO DE NEGOCIO (LA FUNDACIÓN)
+                    </div>
+                    <div class="subsection">
+                        <ul>
+                            <li><span class="highlight">Construir un sistema consistente y efectivo</span> para generar nuevos clientes y crecer ingresos cada mes</li>
+                            <li><span class="highlight">Dos pilares:</span> Prospecting (generación multicanal de leads con video) + Closing (descubrimiento consultivo con ciclos más rápidos)</li>
+                            <li><span class="highlight">Video en todos lados:</span> De outreach inicial a través de descubrimiento a cierre, video construye confianza y diferencia</li>
+                            <li><span class="highlight">Fundación:</span> Datos limpios, procesos documentados y análisis para que alguien más pueda eventualmente tomar la responsabilidad</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-cogs"></i> Q1 (ENERO - MARZO 2026): CONSTRUIR Y MEJORAR
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-rocket"></i> Prospecting: Generación Multicanal de Leads
+                        </div>
+                        <ul>
+                            <li>Mejorar canales existentes: Email frío, LinkedIn (HeyReach), Llamadas frías (Titan X), Lead rehashing</li>
+                            <li>Lanzar nuevas iniciativas: Automatización de formularios (Apify) + Seguimiento de visitante silencioso (HubSpot) → 5-8 leads calificados/mes</li>
+                            <li>Video prospecting: Grabar una vez, personalizar a escala con AI a través de todos los canales</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-handshake"></i> Closing: Descubrimiento Consultivo y Ciclos Más Rápidos
+                        </div>
+                        <ul>
+                            <li>Implementar descubrimiento impulsado por hipótesis (investigación + deck personalizado antes de llamada)</li>
+                            <li>Actualizar a salas de ventas digitales AlignedUp pagadas para mejor consolidación de activos post-llamada</li>
+                            <li>Videos recapitulativos + activos para ayudar a champions a vender internamente</li>
+                            <li>Resultado esperado: Ciclos más cortos, tasas de cierre más altas, menos estancamiento de deals</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-database"></i> Infraestructura: Datos Limpios y Proceso Documentado
+                        </div>
+                        <ul>
+                            <li>Limpiar datos de pipeline para rastrear fuente de lead, conversión, tasa de cierre, duración del ciclo</li>
+                            <li>Documentar enfoque de descubrimiento y proceso de cierre para replicación</li>
+                            <li>Construir dashboards para que puedas ver qué funciona</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-user-tie"></i> Q2 (ABRIL - JUNIO 2026): OPTIMIZAR, ENTRENAR Y TRANSICIONAR
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-trending-up"></i> Optimizar el Sistema
+                        </div>
+                        <ul>
+                            <li>Auditoría de prospecting: ¿Qué canales generan mejores leads? Escalar ganadores, iterar perdedores.</li>
+                            <li>Auditoría de closing: ¿Qué enfoque de descubrimiento genera mayores tasas de cierre? Optimizar playbook.</li>
+                            <li>Auditoría de mensajes y video—dejar que datos de Q1 guíen decisiones de Q2</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-graduation-cap"></i> Entrenar Líder de Ventas para Independencia
+                        </div>
+                        <ul>
+                            <li>Contratar profesional de ventas para tomar responsabilidad del cierre diario</li>
+                            <li>Q2 es entrenamiento: Trabajan deals contigo, aprenden el enfoque, entienden los matices</li>
+                            <li>Al final de Q2: Operando independientemente—ejecutando el cierre, gestionando deals, siendo dueño de resultados</li>
+                            <li>Pasas de cierre diario a revisar y asesorar deals estratégicos</li>
+                        </ul>
+                    </div>
+                    <div class="subsection">
+                        <div class="subsection-title">
+                            <i class="fas fa-database"></i> Infraestructura de Datos para RevOps Preciso
+                        </div>
+                        <ul>
+                            <li>Dashboards y reportes en tiempo real que muestran lead sources, conversiones, tasas de cierre, ciclo de ventas</li>
+                            <li>Modelo de pronóstico que predice ingresos futuros basado en pipeline actual y tasas históricas</li>
+                            <li>Sistema que permite tomar decisiones data-driven sin necesidad de revisión diaria de detalles</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-forward"></i> Q3 (JULIO - SEPTIEMBRE 2026) Y MÁS ALLÁ: ENFOQUE ESTRATÉGICO
+                    </div>
+                    <p class="intro-text">
+                        Al final de Q2, habrás logrado tres resultados críticos que permiten tu transición a estrategia:
                     </p>
                     <ul style="color: #333333; padding-left: 20px; margin-bottom: 25px;">
-                        <li><span class="highlight">✓ A fully optimized, repeatable sales system</span> that generates qualified leads consistently and closes deals at higher rates with shorter cycles</li>
-                        <li><span class="highlight">✓ A trained sales leader</span> executing the closing process independently while you focus on strategy</li>
-                        <li><span class="highlight">✓ Data-driven forecasting and operations</span> that make revenue predictable and allow the system to scale without daily hands-on involvement</li>
+                        <li><span class="highlight">✓ Un sistema de ventas completamente optimizado y repetible</span> que genera leads calificados consistentemente y cierra deals a mayores tasas con ciclos más cortos</li>
+                        <li><span class="highlight">✓ Un líder de ventas totalmente entrenado e independiente</span> ejecutando el cierre diario, gestionando el pipeline y siendo dueño de resultados sin tu intervención</li>
+                        <li><span class="highlight">✓ Operaciones y pronóstico completamente impulsados por datos</span> que hacen los ingresos predecibles y permiten decisiones estratégicas a nivel ejecutivo</li>
                     </ul>
                     <p class="intro-text">
-                        This foundation enables you to <span class="highlight">step out of day-to-day closing</span> and focus on new strategic initiatives: market expansion, product refinement, partnership development, and team scaling. The sales machine runs independently with confidence and predictability.
+                        En Q3+, pasas a enfoque estratégico mientras <span class="highlight">la máquina de ventas funciona independientemente</span>. Enfoque en: expansión de mercado, refinamiento de producto, desarrollo de partnerships estratégicos, escalado del equipo y nuevas iniciativas que crecen el negocio. Sales funciona con confianza, predictibilidad y sin dependencia de tu involucramiento diario.
                     </p>
                 </div>
             </div>
         </div>
     </div>
-    
+
     <script>
         function switchTab(index) {
             const tabContents = document.querySelectorAll('.tab-content');
             const tabButtons = document.querySelectorAll('.tab-button');
-            
+
             tabContents.forEach(content => content.classList.remove('active'));
             tabButtons.forEach(button => button.classList.remove('active'));
-            
+
             document.getElementById(`tab-${index}`).classList.add('active');
             tabButtons[index].classList.add('active');
         }
